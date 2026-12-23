@@ -33,7 +33,7 @@ Route::post('/kayit-ol', [AuthController::class, 'register']);
 
 
 // 2. SADECE YÖNETİCİLERE ÖZEL ROTALAR (Güvenlik Kilidi)
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'yonetici'])->group(function () {
     // Patron Paneli Rotası
     Route::get('/admin', [AdminController::class, 'dashboard']);
     Route::get('/urun-ekle', [ProductController::class, 'create']);
